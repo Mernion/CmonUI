@@ -17,4 +17,6 @@ public:
 	UPROPERTY(Config, EditAnywhere, Category = "Widget Reference", meta = (ForceInlineRow, Categories = "Widget"))
 	TMap<FGameplayTag, TSoftClassPtr<UActivatableWidget>> WidgetMap;
 	
+	UPROPERTY(Config, EditAnywhere, Category = "Option Image References", meta = (ForceInlineRow, Categories = "Widget.Image"))
+	TMap<FGameplayTag, TSoftObjectPtr<UTexture2D>> OptionsScreenSoftImageMap;
 };

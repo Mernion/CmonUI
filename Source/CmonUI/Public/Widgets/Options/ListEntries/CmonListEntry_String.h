@@ -6,6 +6,7 @@
 #include "Widgets/Options/ListEntries/CmonListEntryBase.h"
 #include "CmonListEntry_String.generated.h"
 
+class UListDataObject_String;
 class UCmonRotator;
 class UCmonButtonBase;
 /**
@@ -16,7 +17,20 @@ class CMONUI_API UCmonListEntry_String : public UCmonListEntryBase
 {
 	GENERATED_BODY()
 	
+protected:
+	
+	virtual void NativeOnInitialized() override;
+	
+	virtual void OnOwningListDataObjectSet(UListDataObjectBase* InOwningListDataObject) override;
+	virtual void OnOwningListDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason) override;
+	
+	
 private:
+	
+	void OnPrevOptionClicked();
+	void OnNextOptionClicked();
+	
+	void OnRotatedValueChanged(int32 Value, bool bUserIntiialized);
 	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget, AllowPrivateAccess = "true"))
 	UCmonButtonBase* CmonButtonPrevOption;
@@ -27,5 +41,6 @@ private:
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidget, AllowPrivateAccess = "true"))
 	UCmonButtonBase* CmonButtonNextOption;
 	
-	
+	UPROPERTY(Transient)
+	UListDataObject_String* CachedOwningStringDataObject;
 };

@@ -17,7 +17,6 @@ class CMONUI_API UListDataObjectCollection : public UListDataObjectBase
 public:
 	void AddChildListData(UListDataObjectBase* InChildListData);
 	
-	
 	virtual TArray<UListDataObjectBase*> GetAllChildListData() const override;
 	virtual bool HasAnyChildListData() const override;
 	

@@ -14,7 +14,8 @@ class CMONUI_API UCmonRotator : public UCommonRotator
 {
 	GENERATED_BODY()
 	
-	
+public:
+	void SetSelectedOptionByText(const FText& InText);
 	
 	
 };

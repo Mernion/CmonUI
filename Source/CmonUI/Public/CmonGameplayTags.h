@@ -18,4 +18,5 @@ namespace CmonGameplayTags
 	CMONUI_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Widget_OptionsScreen);
 	CMONUI_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Widget_ConfirmScreen);
 	
+	CMONUI_API UE_DECLARE_GAMEPLAY_TAG_EXTERN(Widget_Image_TestImage);
 }

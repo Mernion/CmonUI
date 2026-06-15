@@ -14,7 +14,31 @@ class CMONUI_API UListDataObject_String : public UListDataObject_Value
 {
 	GENERATED_BODY()
 	
+public:
+
+	void AddDynamicOption(const FString& InStringValue, const FText& InDisplayText);
 	
+	void AdvanceToNextOption();
+	void BackToPrevOption();
+	
+	const TArray<FText>& GetAvailableOptionsTextArray() const {return AvailableOptionsTextArray;}
+	FText GetCurrentDisplayText() const {return CurrentDisplayText;}
+	
+	void OnRotatorInitiatedValueChange(const FText& InNewSelectedText);
+	
+protected:
+	virtual void OnDataObjectInitialized() override;
+	virtual bool CanResetBackToDefaultValue() const override;
+	virtual bool TryResetBackToDefaultValue()  override;
+	
+	bool TrySetDisplayTextFromStringValue(const FString& InStringValue);
+	
+	FString CurrentStringValue;
+	FText CurrentDisplayText;
+	
+	
+	TArray<FString> AvailableOptionsStringArray;
+	TArray<FText> AvailableOptionsTextArray;	
 	
 	
 };

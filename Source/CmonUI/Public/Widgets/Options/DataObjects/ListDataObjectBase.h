@@ -3,6 +3,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CmonTypes/CmonEnumTypes.h"
 #include "UObject/Object.h"
 #include "ListDataObjectBase.generated.h"
 
@@ -18,6 +19,9 @@ class CMONUI_API UListDataObjectBase : public UObject
 	GENERATED_BODY()
 	
 public:
+	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnListDataModifiedDelegate, UListDataObjectBase*, EOptionsListDataModifyReason);
+	FOnListDataModifiedDelegate OnListDataModified;
+	
 	LIST_DATA_ACCESSOR(FName, DataId);
 	LIST_DATA_ACCESSOR(FText, DataDisplayName);
 	LIST_DATA_ACCESSOR(FText, DescriptionRichText);
@@ -30,10 +34,18 @@ public:
 	virtual TArray<UListDataObjectBase*> GetAllChildListData() const {return TArray<UListDataObjectBase*>(); };
 	virtual bool HasAnyChildListData() const {return false; }
 	
+	void SetShouldApplySettingsImmediately(bool InShouldApplyChangeImmediately) {bShouldApplyChangeImmediately = InShouldApplyChangeImmediately;}
+	
+	virtual bool HasDefaultValue() const {return false; }
+	virtual bool CanResetBackToDefaultValue() const {return false; }
+	virtual bool TryResetBackToDefaultValue() {return false; }
+	
 protected:
 	
 	virtual void OnDataObjectInitialized();
 	
+	virtual void NotifyListDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason = EOptionsListDataModifyReason::DirectlyModified);
+
 private:
 
 	FName DataId;
@@ -44,4 +56,6 @@ private:
 	
 	UPROPERTY(Transient)
 	UListDataObjectBase* ParentData;
+	
+	bool bShouldApplyChangeImmediately = false;
 };

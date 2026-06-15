@@ -3,9 +3,12 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "CmonTypes/CmonEnumTypes.h"
 #include "Widgets/ActivatableWidget.h"
 #include "OptionsWidget.generated.h"
 
+class UListDataObjectBase;
+class UCmonOptionsDetailsView;
 class UCmonListView;
 class UCmonTabListWidgetBase;
 class UOptionsDataRegistry;
@@ -19,8 +22,11 @@ class CMONUI_API UOptionsWidget : public UActivatableWidget
 	
 protected:
 	virtual void NativeOnInitialized() override;	
-	virtual void NativeOnActivated() override;
 	
+	virtual void NativeOnActivated() override;
+	virtual void NativeOnDeactivated() override;
+	
+	virtual UWidget* NativeGetDesiredFocusTarget() const override;
 private:
 	
 	UOptionsDataRegistry* GetOrCreateDataRegistry();
@@ -31,6 +37,12 @@ private:
 	UFUNCTION()
 	void OnOptionsTabSelected(FName TabId);
 	
+	void OnListViewItemHovered(UObject* InHoveredItem, bool bWasHovered);
+	void OnListViewItemSelected(UObject* InSelectedItem);
+	
+	FString TryGetEntryWidgetClassName(UObject* InOwningListItem) const;
+	
+	void OnListViewListDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifiedReason);
 	
 	UPROPERTY(Transient)
 	UOptionsDataRegistry* OwningDataRegistry;
@@ -45,4 +57,12 @@ private:
 	
 	UPROPERTY(meta = (BindWidget))
 	UCmonListView* CmonListViewOptionsList;
+	
+	UPROPERTY(meta = (BindWidget))
+	UCmonOptionsDetailsView* CmonOptionsDetailsView;
+	
+	UPROPERTY(Transient)
+	TArray<UListDataObjectBase*> ResettableDataArray;
+	
+	bool bIsResettingData = false;
 };

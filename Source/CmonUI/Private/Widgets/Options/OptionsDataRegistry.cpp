@@ -3,8 +3,15 @@
 
 #include "Widgets/Options/OptionsDataRegistry.h"
 
+#include "CmonBlueprintFunctionLibrary.h"
+#include "CmonGameplayTags.h"
+#include "Settings/CmonGameUserSettings.h"
+#include "Widgets/Options/OptionsDataInteractionHelper.h"
 #include "Widgets/Options/DataObjects/ListDataObjectCollection.h"
 #include "Widgets/Options/DataObjects/ListDataObject_String.h"
+
+#define MAKE_OPTIONS_DATA_CONTROL(SetterOrGetterFuncName) \
+	MakeShared<FOptionsDataInteractionHelper>(GET_FUNCTION_NAME_STRING_CHECKED(UCmonGameUserSettings, SetterOrGetterFuncName))
 
 void UOptionsDataRegistry::InitOptionsDataRegistry(ULocalPlayer* InOwningLocalPlayer)
 {
@@ -23,12 +30,22 @@ void UOptionsDataRegistry::InitGameplayCollectionTab()
 	UListDataObject_String* GameDifficulty = NewObject<UListDataObject_String>();
 	GameDifficulty->SetDataId(FName("GameDifficulty"));
 	GameDifficulty->SetDataDisplayName(FText::FromString(TEXT("Difficulty")));
+	GameDifficulty->SetDescriptionRichText(FText::FromString(TEXT("Adjusts the difficulty of the game experience.")));
+	GameDifficulty->AddDynamicOption("Easy", FText::FromString(TEXT("Easy")));
+	GameDifficulty->AddDynamicOption("Medium", FText::FromString(TEXT("Medium")));
+	GameDifficulty->AddDynamicOption("Hard", FText::FromString(TEXT("Hard")));
+	GameDifficulty->AddDynamicOption("Insane", FText::FromString(TEXT("Insane")));
+	GameDifficulty->SetDefaultValueFromString(TEXT("Medium"));
+	GameDifficulty->SetDataDynamicGetter(MAKE_OPTIONS_DATA_CONTROL(GetCurrentGameDifficulty));
+	GameDifficulty->SetDataDynamicSetter(MAKE_OPTIONS_DATA_CONTROL(SetCurrentGameDifficulty));
+	GameDifficulty->SetShouldApplySettingsImmediately(true);
 	
 	GameplayTabCollection->AddChildListData(GameDifficulty);
 	
 	UListDataObject_String* TestItem = NewObject<UListDataObject_String>();
 	TestItem->SetDataId(FName("TestItem"));
 	TestItem->SetDataDisplayName(FText::FromString(TEXT("Test Item")));
+	TestItem->SetSoftDescriptionImage(UCmonBlueprintFunctionLibrary::GetOptionsSoftImageByTag(CmonGameplayTags::Widget_Image_TestImage));
 	
 	GameplayTabCollection->AddChildListData(TestItem);
 	

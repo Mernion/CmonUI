@@ -20,5 +20,6 @@ public:
 	UFUNCTION(BlueprintPure, Category = "CmonUI")
 	static TSoftClassPtr<UActivatableWidget> GetCmonSoftWidgetClassByTag(UPARAM(meta = (Categories = "Widget")) FGameplayTag InWidgetTag);
 	
-	
+	UFUNCTION(BlueprintPure, Category = "CmonUI")
+	static TSoftObjectPtr<UTexture2D> GetOptionsSoftImageByTag(UPARAM(meta = (Categories = "Widget.Image")) FGameplayTag InImageTag);
 };

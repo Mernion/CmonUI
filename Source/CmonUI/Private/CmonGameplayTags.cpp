@@ -15,4 +15,7 @@ namespace CmonGameplayTags
 	UE_DEFINE_GAMEPLAY_TAG(Widget_StoryMenu, "Widget.StoryMenu");
 	UE_DEFINE_GAMEPLAY_TAG(Widget_OptionsScreen, "Widget.OptionsScreen");
 	UE_DEFINE_GAMEPLAY_TAG(Widget_ConfirmScreen, "Widget.ConfirmScreen");
+	
+	UE_DEFINE_GAMEPLAY_TAG(Widget_Image_TestImage, "Widget.Image.TestImage");
+
 }

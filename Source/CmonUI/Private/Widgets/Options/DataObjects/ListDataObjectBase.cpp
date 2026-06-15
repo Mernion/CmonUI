@@ -3,6 +3,8 @@
 
 #include "Widgets/Options/DataObjects/ListDataObjectBase.h"
 
+#include "Settings/CmonGameUserSettings.h"
+
 void UListDataObjectBase::InitDataObject()
 {
 	OnDataObjectInitialized();
@@ -11,6 +13,16 @@ void UListDataObjectBase::InitDataObject()
 void UListDataObjectBase::OnDataObjectInitialized()
 {
 	
+}
+
+void UListDataObjectBase::NotifyListDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason)
+{
+	OnListDataModified.Broadcast(ModifiedData, ModifyReason);
+	
+	if (bShouldApplyChangeImmediately)
+	{
+		UCmonGameUserSettings::Get()->ApplySettings(true);
+	}
 }
 
 

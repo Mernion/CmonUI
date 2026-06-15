@@ -15,4 +15,11 @@ TSoftClassPtr<UActivatableWidget> UCmonBlueprintFunctionLibrary::GetCmonSoftWidg
 	return CmonDeveloperSettings->WidgetMap.FindRef(InWidgetTag);
 }
 
-
+TSoftObjectPtr<UTexture2D> UCmonBlueprintFunctionLibrary::GetOptionsSoftImageByTag(FGameplayTag InImageTag)
+{
+	const UCmonDeveloperSettings* CmonDeveloperSettings = GetDefault<UCmonDeveloperSettings>();
+	
+	checkf(CmonDeveloperSettings->OptionsScreenSoftImageMap.Contains(InImageTag), TEXT("Couldn't find image tag '%s'"), *InImageTag.ToString());
+	
+	return CmonDeveloperSettings->OptionsScreenSoftImageMap.FindRef(InImageTag);
+}

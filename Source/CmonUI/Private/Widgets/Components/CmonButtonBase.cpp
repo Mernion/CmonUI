@@ -13,6 +13,16 @@ void UCmonButtonBase::NativePreConstruct()
 	SetButtonText(ButtonDisplayText);
 }
 
+FText UCmonButtonBase::GetButtonDisplayText() const
+{
+	if (CommonTextBlock_ButtonText)
+	{
+		return CommonTextBlock_ButtonText->GetText();
+	}
+	
+	return FText::GetEmpty();
+}
+
 void UCmonButtonBase::SetButtonText(FText InText)
 {
 	if (CommonTextBlock_ButtonText && !InText.IsEmpty())
