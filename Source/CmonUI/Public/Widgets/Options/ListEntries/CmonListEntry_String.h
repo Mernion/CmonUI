@@ -23,8 +23,7 @@ protected:
 	
 	virtual void OnOwningListDataObjectSet(UListDataObjectBase* InOwningListDataObject) override;
 	virtual void OnOwningListDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason) override;
-	
-	
+
 private:
 	
 	void OnPrevOptionClicked();

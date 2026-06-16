@@ -41,7 +41,6 @@ protected:
 
 private:
 	
-	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional, AllowPrivateAccess = "true"))
 	UCommonTextBlock* CommonTextBlock_SettingDisplayName;
 };

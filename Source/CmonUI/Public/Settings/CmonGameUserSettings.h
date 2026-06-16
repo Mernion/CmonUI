@@ -16,6 +16,8 @@ class CMONUI_API UCmonGameUserSettings : public UGameUserSettings
 	
 public:
 	
+	UCmonGameUserSettings();
+	
 	static UCmonGameUserSettings* Get();
 	
 	UFUNCTION()
@@ -24,8 +26,53 @@ public:
 	UFUNCTION()
 	void SetCurrentGameDifficulty(const FString& InNewDifficulty) { CurrentGameDifficulty = InNewDifficulty; }
 	
+	UFUNCTION()
+	float GetOverallVolume() const { return OverallVolume; }
+	
+	UFUNCTION()
+	void SetOverallVolume(float InNewVolume) { OverallVolume = InNewVolume; }
+	
+	UFUNCTION()
+	float GetMusicVolume() const { return MusicVolume; }
+	
+	UFUNCTION()
+	void SetMusicVolume(float InNewVolume) { MusicVolume = InNewVolume; }
+	
+	UFUNCTION()
+	float GetSoundFXVolume() const { return SoundFXVolume; }
+	
+	UFUNCTION()
+	void SetSoundFXVolume(float InNewVolume) { SoundFXVolume = InNewVolume; }
+	
+	UFUNCTION()
+	bool GetAllowBackgroundAudio() const { return bAllowBackgroundAudio; }
+	
+	UFUNCTION()
+	void SetAllowBackgroundAudio(bool InNewVolume) { bAllowBackgroundAudio = InNewVolume; }
+	
+	UFUNCTION()
+	bool GetUseHDRAudioMode() const { return bUseHDRAudioMode; }
+	
+	UFUNCTION()
+	void SetUseHDRAudioMode(bool InNewVolume) { bUseHDRAudioMode = InNewVolume; }
+
 private:
 	
 	UPROPERTY(Config)
 	FString CurrentGameDifficulty;
+	
+	UPROPERTY(Config)
+	float OverallVolume;
+	
+	UPROPERTY(Config)
+	float MusicVolume;
+	
+	UPROPERTY(Config)
+	float SoundFXVolume;
+	
+	UPROPERTY(Config)
+	bool bAllowBackgroundAudio;
+	
+	UPROPERTY(Config)
+	bool bUseHDRAudioMode;
 };

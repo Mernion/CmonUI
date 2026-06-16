@@ -4,6 +4,7 @@
 #include "Widgets/Components/CmonListView.h"
 #include "Widgets/Options/DataAsset_DataListEntryMapping.h"
 #include "Widgets/Options/DataObjects/ListDataObjectBase.h"
+#include "Widgets/Options/DataObjects/ListDataObjectCollection.h"
 #include "Widgets/Options/ListEntries/CmonListEntryBase.h"
 
 #if WITH_EDITOR
@@ -38,4 +39,7 @@ UUserWidget& UCmonListView::OnGenerateEntryWidgetInternal(UObject* Item, TSubcla
 	return Super::OnGenerateEntryWidgetInternal(Item, DesiredEntryClass, OwnerTable);
 }
 
-
+bool UCmonListView::OnIsSelectableOrNavigableInternal(UObject* FirstSelectedItem)
+{
+	return !FirstSelectedItem->IsA<UListDataObjectCollection>();
+}

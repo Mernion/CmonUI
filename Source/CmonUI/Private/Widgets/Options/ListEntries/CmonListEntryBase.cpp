@@ -12,8 +12,6 @@ void UCmonListEntryBase::NativeOnListItemObjectSet(UObject* ListItemObject)
 {
 	IUserObjectListEntry::NativeOnListItemObjectSet(ListItemObject);
 	
-	SetVisibility(ESlateVisibility::Visible);
-	
 	OnOwningListDataObjectSet(CastChecked<UListDataObjectBase>(ListItemObject));
 }
 
