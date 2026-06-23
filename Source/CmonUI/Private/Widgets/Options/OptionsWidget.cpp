@@ -5,7 +5,6 @@
 #include "CmonDebugHelper.h"
 #include "CmonUISubsystem.h"
 #include "ICommonInputModule.h"
-#include "LandscapeRender.h"
 #include "Input/CommonUIInputTypes.h"
 #include "Settings/CmonGameUserSettings.h"
 #include "Widgets/Components/CmonButtonBase.h"
@@ -53,9 +52,7 @@ void UOptionsWidget::OnListViewItemHovered(UObject* InHoveredItem, bool bWasHove
 	{
 		return;
 	}
-
-	Debug::Print(FString::Printf(TEXT("Hovered: %s  bWasHovered=%d"), *GetNameSafe(InHoveredItem), bWasHovered));
-
+	
 	UCmonListEntryBase* HoveredEntryWidget = CmonListViewOptionsList->GetEntryWidgetFromItem<UCmonListEntryBase>(InHoveredItem);
 	
 	check(HoveredEntryWidget);
@@ -81,9 +78,7 @@ void UOptionsWidget::OnListViewItemSelected(UObject* InSelectedItem)
 	{
 		return;
 	}
-
-	Debug::Print(FString::Printf(TEXT("Selected: %s"), *GetNameSafe(InSelectedItem)));
-
+	
 	CmonOptionsDetailsView->UpdateDetailsViewInfo(CastChecked<UListDataObjectBase>(InSelectedItem), TryGetEntryWidgetClassName(InSelectedItem));
 
 }

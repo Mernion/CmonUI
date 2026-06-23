@@ -4,6 +4,7 @@
 #include "Widgets/Components/CmonButtonBase.h"
 
 #include "CmonUISubsystem.h"
+#include "CommonLazyImage.h"
 #include "CommonTextBlock.h"
 
 void UCmonButtonBase::NativePreConstruct()
@@ -59,7 +60,13 @@ void UCmonButtonBase::NativeOnUnhovered()
 	UCmonUISubsystem::Get(this)->OnButtonDescriptionTextUpdate.Broadcast(this, FText::GetEmpty());
 }
 
-
+void UCmonButtonBase::SetButtonDisplayImage(const FSlateBrush& InBrush)
+{
+	if (CommonLazyImage_ButtonImage)
+	{
+		CommonLazyImage_ButtonImage->SetBrush(InBrush);
+	}
+}
 
 
 

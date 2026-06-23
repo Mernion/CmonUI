@@ -23,6 +23,7 @@ protected:
 	
 	virtual void OnOwningListDataObjectSet(UListDataObjectBase* InOwningListDataObject) override;
 	virtual void OnOwningListDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason) override;
+	virtual void OnToggleEditableState(bool bIsEditable) override;
 
 private:
 	

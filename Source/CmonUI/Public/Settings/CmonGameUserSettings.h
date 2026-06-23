@@ -55,6 +55,12 @@ public:
 	
 	UFUNCTION()
 	void SetUseHDRAudioMode(bool InNewVolume) { bUseHDRAudioMode = InNewVolume; }
+	
+	UFUNCTION()
+	float GetDisplayGamma() const;
+	
+	UFUNCTION()
+	void SetDisplayGamma(float InNewVolume);
 
 private:
 	
@@ -75,4 +81,7 @@ private:
 	
 	UPROPERTY(Config)
 	bool bUseHDRAudioMode;
+	
+	UPROPERTY(Config)
+	float DisplayGamma = 2.2f;
 };

@@ -6,6 +6,7 @@
 #include "CommonButtonBase.h"
 #include "CmonButtonBase.generated.h"
 
+class UCommonLazyImage;
 class UCommonTextBlock;
 /**
  * 
@@ -23,6 +24,9 @@ public:
 	UFUNCTION(BlueprintCallable)
 	FText GetButtonDisplayText() const;
 	
+	UFUNCTION(BlueprintCallable)
+	void SetButtonDisplayImage(const FSlateBrush& InBrush);
+	
 private:
 
 	virtual void NativePreConstruct() override;
@@ -34,6 +38,9 @@ private:
 	
 	UPROPERTY(meta = (BindWidgetOptional))
 	UCommonTextBlock* CommonTextBlock_ButtonText;
+	
+	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional, AllowPrivateAccess = "true"))
+	UCommonLazyImage* CommonLazyImage_ButtonImage;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"))
 	FText ButtonDisplayText;

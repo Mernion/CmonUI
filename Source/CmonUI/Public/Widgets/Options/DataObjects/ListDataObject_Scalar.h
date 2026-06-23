@@ -34,6 +34,8 @@ protected:
 	virtual bool CanResetBackToDefaultValue() const override;
 	virtual bool TryResetBackToDefaultValue()  override;
 	
+	virtual void OnEditDependecyDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason = EOptionsListDataModifyReason::DirectlyModified) override;
+	
 private:
 	float StringToFloat(const FString& InStringValue) const;
 	

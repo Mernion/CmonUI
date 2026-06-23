@@ -77,3 +77,14 @@ void UCmonListEntry_String::OnRotatedValueChanged(int32 Value, bool bUserIntiial
 		CachedOwningStringDataObject->OnRotatorInitiatedValueChange(CmonRotatorAvailableOptions->GetSelectedText());
 	}
 }
+
+void UCmonListEntry_String::OnToggleEditableState(bool bIsEditable)
+{
+	Super::OnToggleEditableState(bIsEditable);
+	
+	CmonButtonPrevOption->SetIsEnabled(bIsEditable);
+	CmonButtonNextOption->SetIsEnabled(bIsEditable);
+	CmonRotatorAvailableOptions->SetIsEnabled(bIsEditable);
+	
+	
+}

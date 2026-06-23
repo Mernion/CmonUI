@@ -26,6 +26,23 @@ void UCmonListEntryBase::OnOwningListDataObjectSet(UListDataObjectBase* InOwning
 	{
 		InOwningListDataObject->OnListDataModified.AddUObject(this, &UCmonListEntryBase::OnOwningListDataObjectModified);
 	}
+	
+	if (!InOwningListDataObject->OnDependencyDataModified.IsBoundToObject(this))
+	{
+		InOwningListDataObject->OnDependencyDataModified.AddUObject(this, &UCmonListEntryBase::OnOwningDependencyDataObjectModified);
+	}
+	
+	OnToggleEditableState(InOwningListDataObject->IsDataCurrentlyEditable());
+	
+	CachedOwningListDataObject = InOwningListDataObject;
+}
+
+void UCmonListEntryBase::OnOwningDependencyDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason)
+{
+	if (CachedOwningListDataObject)
+	{
+		OnToggleEditableState(CachedOwningListDataObject->IsDataCurrentlyEditable());
+	}
 }
 
 void UCmonListEntryBase::OnOwningListDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason)
@@ -33,9 +50,33 @@ void UCmonListEntryBase::OnOwningListDataObjectModified(UListDataObjectBase* Own
 	
 }
 
+void UCmonListEntryBase::OnToggleEditableState(bool bIsEditable)
+{
+	if (CommonTextBlock_SettingDisplayName)
+	{
+		CommonTextBlock_SettingDisplayName->SetIsEnabled(bIsEditable);
+	}
+}
+
+void UCmonListEntryBase::NativeOnItemSelectionChanged(bool bIsSelected)
+{
+	IUserObjectListEntry::NativeOnItemSelectionChanged(bIsSelected);
+	
+	BP_OnToggleEntryWidgetHighlightState(bIsSelected);
+}
+
 void UCmonListEntryBase::NativeOnListEntryWidgetHovered(bool bWasHovered)
 {
-	BP_OnListEntryWidgetHovered(bWasHovered, IsListItemSelected());
+	BP_OnListEntryWidgetHovered(bWasHovered, GetListItem() ? IsListItemSelected() : false);
+	
+	if (bWasHovered)
+	{
+		BP_OnToggleEntryWidgetHighlightState(true);
+	}
+	else
+	{
+		BP_OnToggleEntryWidgetHighlightState(GetListItem() && IsListItemSelected());
+	}
 }
 
 void UCmonListEntryBase::SelectedThisEntryWidget()

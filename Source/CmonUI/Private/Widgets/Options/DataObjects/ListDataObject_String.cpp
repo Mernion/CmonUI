@@ -159,6 +159,24 @@ void UListDataObject_String::OnRotatorInitiatedValueChange(const FText& InNewSel
 	}
 }
 
+void UListDataObject_String::OnSetToForcedStringValue(const FString& InForcedStringValue)
+{
+	CurrentStringValue = InForcedStringValue;
+	TrySetDisplayTextFromStringValue(CurrentStringValue);
+	
+	if (DataDynamicSetter)
+	{
+		DataDynamicSetter->SetValueFromString(CurrentStringValue);
+	}
+	
+	NotifyListDataModified(this);
+}
+
+bool UListDataObject_String::CanSetToForcedStringValue(const FString& InForcedStringValue) const
+{
+	return CurrentStringValue != InForcedStringValue;
+}
+
 void UListDataObject_StringBool::TryInitBoolValues()
 {
 	if (!AvailableOptionsStringArray.Contains(TrueString))
@@ -203,5 +221,42 @@ void UListDataObject_StringBool::SetTrueAsDefaultValue()
 void UListDataObject_StringBool::SetFalseAsDefaultValue()
 {
 	SetDefaultValueFromString(FalseString);
+}
+
+void UListDataObject_StringInteger::AddIntegerOption(int32 InIntegerValue, const FText& InDisplayText)
+{
+	AddDynamicOption(LexToString(InIntegerValue), InDisplayText);
+}
+
+void UListDataObject_StringInteger::OnDataObjectInitialized()
+{
+	Super::OnDataObjectInitialized();
+	
+	if (!TrySetDisplayTextFromStringValue(CurrentStringValue))
+	{
+		CurrentDisplayText = FText::FromString(TEXT("Custom"));
+	}
+}
+
+void UListDataObject_StringInteger::OnEditDependecyDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason)
+{
+	if (DataDynamicGetter)
+	{
+		if (CurrentStringValue == DataDynamicGetter->GetValueAsString())
+		{
+			return;
+		}
+		
+		CurrentStringValue = DataDynamicGetter->GetValueAsString();
+		
+		if (!TrySetDisplayTextFromStringValue(CurrentStringValue))
+		{
+			CurrentDisplayText = FText::FromString(TEXT("Custom"));
+		}
+		
+		NotifyListDataModified(this, EOptionsListDataModifyReason::DependencyModified);
+	}
+	
+	Super::OnEditDependecyDataModified(ModifiedData, ModifyReason);
 }
 

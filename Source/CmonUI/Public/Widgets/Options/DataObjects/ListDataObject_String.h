@@ -31,6 +31,9 @@ protected:
 	virtual bool CanResetBackToDefaultValue() const override;
 	virtual bool TryResetBackToDefaultValue()  override;
 	
+	virtual bool CanSetToForcedStringValue(const FString& InForcedStringValue) const;
+	virtual void OnSetToForcedStringValue(const FString& InForcedStringValue);
+	
 	bool TrySetDisplayTextFromStringValue(const FString& InStringValue);
 	
 	FString CurrentStringValue;
@@ -66,4 +69,51 @@ private:
 	
 	const FString TrueString = TEXT("true");
 	const FString FalseString = TEXT("false");
+};
+
+UCLASS()
+class CMONUI_API UListDataObject_StringEnum: public UListDataObject_String
+{
+	GENERATED_BODY()
+	
+public:
+	template<typename TEnum>
+	void AddEnumOption(TEnum InEnumOption, const FText& InDisplayText)
+	{
+		const UEnum* StaticEnumOption = StaticEnum<TEnum>();
+		const FString ConvertedEnumString = StaticEnumOption->GetNameStringByValue(InEnumOption);
+		AddDynamicOption(ConvertedEnumString, InDisplayText);
+	}
+	
+	template<typename TEnum>
+	TEnum GetCurrentValueAsEnum() const
+	{
+		const UEnum* StaticEnumOption = StaticEnum<TEnum>();
+		return static_cast<TEnum>(StaticEnumOption->GetValueByNameString(CurrentStringValue));
+	}
+	
+	template<typename TEnum>
+	void SetDefaultValueAsEnum(TEnum InEnumOption)
+	{
+		const UEnum* StaticEnumOption = StaticEnum<TEnum>();
+		const FString ConvertedEnumString = StaticEnumOption->GetNameStringByValue(InEnumOption);
+		SetDefaultValueFromString(ConvertedEnumString);
+	}
+	
+};
+
+UCLASS()
+class CMONUI_API UListDataObject_StringInteger: public UListDataObject_String
+{
+	GENERATED_BODY()
+	
+public:
+	
+	void AddIntegerOption(int32 InIntegerValue, const FText& InDisplayText);
+	
+protected:
+	
+	virtual void OnDataObjectInitialized() override;
+	
+	virtual void OnEditDependecyDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason = EOptionsListDataModifyReason::DirectlyModified) override;
 };

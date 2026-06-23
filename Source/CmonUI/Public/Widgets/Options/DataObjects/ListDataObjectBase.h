@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "CmonTypes/CmonEnumTypes.h"
 #include "UObject/Object.h"
+#include "CmonTypes/CmonStructTypes.h"
 #include "ListDataObjectBase.generated.h"
 
 #define LIST_DATA_ACCESSOR(DataType, PropertyName) \
@@ -21,6 +22,7 @@ class CMONUI_API UListDataObjectBase : public UObject
 public:
 	DECLARE_MULTICAST_DELEGATE_TwoParams(FOnListDataModifiedDelegate, UListDataObjectBase*, EOptionsListDataModifyReason);
 	FOnListDataModifiedDelegate OnListDataModified;
+	FOnListDataModifiedDelegate OnDependencyDataModified;
 	
 	LIST_DATA_ACCESSOR(FName, DataId);
 	LIST_DATA_ACCESSOR(FText, DataDisplayName);
@@ -40,11 +42,21 @@ public:
 	virtual bool CanResetBackToDefaultValue() const {return false; }
 	virtual bool TryResetBackToDefaultValue() {return false; }
 	
+	void AddEditCondition(const FOptionsDataEditConditionDescriptor& InEditConditionDescriptor);
+	
+	void AddEditDependencyData(UListDataObjectBase* InDependencyData);
+	
+	bool IsDataCurrentlyEditable();
+	
 protected:
 	
 	virtual void OnDataObjectInitialized();
+	virtual void OnEditDependecyDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason = EOptionsListDataModifyReason::DirectlyModified);
 	
 	virtual void NotifyListDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason = EOptionsListDataModifyReason::DirectlyModified);
+	
+	virtual bool CanSetToForcedStringValue(const FString& InForcedStringValue) const {return false; }
+	virtual void OnSetToForcedStringValue(const FString& InForcedStringValue) {}
 
 private:
 
@@ -58,4 +70,7 @@ private:
 	UListDataObjectBase* ParentData;
 	
 	bool bShouldApplyChangeImmediately = false;
+	
+	UPROPERTY(Transient)
+	TArray<FOptionsDataEditConditionDescriptor> EditConditionDescArray;
 };

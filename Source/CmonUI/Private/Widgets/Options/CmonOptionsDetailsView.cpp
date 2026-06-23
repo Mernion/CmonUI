@@ -36,7 +36,7 @@ void UCmonOptionsDetailsView::UpdateDetailsViewInfo(UListDataObjectBase* InDataO
 	}
 	
 	CommonRichTextBlock_Description->SetText(InDataObject->GetDescriptionRichText());
-	CommonRichTextBlock_DisabledReasons->SetText(InDataObject->GetDisabledRichText());
+	CommonRichTextBlock_DisabledReasons->SetText(InDataObject->IsDataCurrentlyEditable() ? FText::GetEmpty() : InDataObject->GetDisabledRichText());
 	
 	const FString DynamicDetails = FString::Printf(TEXT("Data Object Class: <Bold>%s</>\n\nEntry Widget Class: <Bold>%s</>"), *InDataObject->GetClass()->GetName(), *InEntryWidgetClassName );
 	CommonRichTextBlock_DynamicDetails->SetText(FText::FromString(DynamicDetails));

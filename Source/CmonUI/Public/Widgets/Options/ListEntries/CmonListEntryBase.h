@@ -23,17 +23,24 @@ public:
 	void BP_OnListEntryWidgetHovered(bool bWasHovered, bool bIsEntryWidgetStillSelected);
 	
 	void NativeOnListEntryWidgetHovered(bool bWasHovered);
+	virtual void NativeOnItemSelectionChanged(bool bIsSelected) override;
 	
 protected:
 	
 	UFUNCTION(BlueprintImplementableEvent, meta = (DisplayName = "Get Widget To Focus For Gamepad"))
 	UWidget* BP_GetWidgetToFocusForGamepad() const;
 	
+	UFUNCTION(BlueprintImplementableEvent, meta = (DisplayName = "On Toggle Entry Widget Highglight State"))
+	void BP_OnToggleEntryWidgetHighlightState(bool bShouldHighlight) const;
+	
 	virtual void NativeOnListItemObjectSet(UObject* ListItemObject) override;
 	virtual void NativeOnEntryReleased() override;
 	
 	virtual void OnOwningListDataObjectSet(UListDataObjectBase* InOwningListDataObject);
 	virtual void OnOwningListDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason);
+	virtual void OnOwningDependencyDataObjectModified(UListDataObjectBase* OwningModifiedData, EOptionsListDataModifyReason ModifiedReason);
+	
+	virtual void OnToggleEditableState(bool bIsEditable);
 	
 	virtual void SelectedThisEntryWidget();
 	
@@ -43,4 +50,7 @@ private:
 	
 	UPROPERTY(BlueprintReadOnly, meta = (BindWidgetOptional, AllowPrivateAccess = "true"))
 	UCommonTextBlock* CommonTextBlock_SettingDisplayName;
+	
+	UPROPERTY(Transient)
+	UListDataObjectBase* CachedOwningListDataObject;
 };

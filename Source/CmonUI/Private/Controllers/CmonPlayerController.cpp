@@ -5,6 +5,7 @@
 
 #include "Camera/CameraActor.h"
 #include "Kismet/GameplayStatics.h"
+#include "Settings/CmonGameUserSettings.h"
 
 void ACmonPlayerController::OnPossess(APawn* InPawn)
 {
@@ -16,6 +17,13 @@ void ACmonPlayerController::OnPossess(APawn* InPawn)
 	if (FoundCameras.Num() > 0)
 	{
 		SetViewTarget(FoundCameras[0]);
+	}
+	
+	UCmonGameUserSettings* GameUserSettings =  UCmonGameUserSettings::Get();
+	if (GameUserSettings->GetLastCPUBenchmarkResult() == -1.f || GameUserSettings->GetLastGPUBenchmarkResult() == -1.f) 
+	{
+		GameUserSettings->RunHardwareBenchmark();
+		GameUserSettings->ApplyHardwareBenchmarkResults();
 	}
 }
 

@@ -82,3 +82,10 @@ bool UListDataObject_Scalar::TryResetBackToDefaultValue()
 	
 	return false;
 }
+
+void UListDataObject_Scalar::OnEditDependecyDataModified(UListDataObjectBase* ModifiedData, EOptionsListDataModifyReason ModifyReason)
+{
+	NotifyListDataModified(this);
+	
+	Super::OnEditDependecyDataModified(ModifiedData, ModifyReason);
+}

@@ -5,7 +5,7 @@
 
 
 UCmonGameUserSettings::UCmonGameUserSettings()
-	: OverallVolume(1.f), MusicVolume(1.f), SoundFXVolume(1.f), bAllowBackgroundAudio(false), bUseHDRAudioMode(false)
+	: OverallVolume(1.f), MusicVolume(1.f), SoundFXVolume(1.f), bAllowBackgroundAudio(false), bUseHDRAudioMode(false), DisplayGamma(2.2f)
 {
 	
 }
@@ -20,3 +20,20 @@ UCmonGameUserSettings* UCmonGameUserSettings::Get()
 	return nullptr;
 }
 
+float UCmonGameUserSettings::GetDisplayGamma() const
+{
+	if (GEngine)
+	{
+		return GEngine->GetDisplayGamma();
+	}
+	
+	return 0.f;
+}
+
+void UCmonGameUserSettings::SetDisplayGamma(float InNewVolume)
+{
+	if (GEngine)
+	{
+		GEngine->DisplayGamma = InNewVolume;
+	}
+}
