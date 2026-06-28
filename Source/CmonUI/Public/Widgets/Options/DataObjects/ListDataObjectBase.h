@@ -41,6 +41,10 @@ public:
 	virtual bool HasDefaultValue() const {return false; }
 	virtual bool CanResetBackToDefaultValue() const {return false; }
 	virtual bool TryResetBackToDefaultValue() {return false; }
+
+	// Read-only access to the current value as a string. Used by data-asset edit conditions
+	// to inspect a dependency option's current value. Base returns empty.
+	virtual FString GetCurrentValueAsString() const { return FString(); }
 	
 	void AddEditCondition(const FOptionsDataEditConditionDescriptor& InEditConditionDescriptor);
 	

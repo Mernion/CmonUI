@@ -3,7 +3,6 @@
 
 #include "Widgets/Options/DataObjects/ListDataObject_String.h"
 
-#include "CmonDebugHelper.h"
 #include "Widgets/Options/OptionsDataInteractionHelper.h"
 
 void UListDataObject_String::OnDataObjectInitialized()
@@ -65,7 +64,6 @@ void UListDataObject_String::AdvanceToNextOption()
 	{
 		DataDynamicSetter->SetValueFromString(CurrentStringValue);
 		
-		Debug::Print(TEXT("Setting value to ") + DataDynamicSetter->GetValueAsString());
 		NotifyListDataModified(this);
 	}
 }
@@ -96,7 +94,6 @@ void UListDataObject_String::BackToPrevOption()
 	{
 		DataDynamicSetter->SetValueFromString(CurrentStringValue);
 		
-		Debug::Print(TEXT("Setting value to ") + DataDynamicSetter->GetValueAsString());
 		NotifyListDataModified(this);
 	}
 }

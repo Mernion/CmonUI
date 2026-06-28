@@ -23,6 +23,8 @@ public:
 	
 	const TArray<FText>& GetAvailableOptionsTextArray() const {return AvailableOptionsTextArray;}
 	FText GetCurrentDisplayText() const {return CurrentDisplayText;}
+
+	virtual FString GetCurrentValueAsString() const override {return CurrentStringValue;}
 	
 	void OnRotatorInitiatedValueChange(const FText& InNewSelectedText);
 	

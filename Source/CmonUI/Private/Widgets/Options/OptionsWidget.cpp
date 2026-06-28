@@ -2,7 +2,6 @@
 
 
 #include "Widgets/Options/OptionsWidget.h"
-#include "CmonDebugHelper.h"
 #include "CmonUISubsystem.h"
 #include "ICommonInputModule.h"
 #include "Input/CommonUIInputTypes.h"
@@ -188,14 +187,9 @@ void UOptionsWidget::OnResetBoundActionTriggered()
 					continue;
 				}
 				
-				if (ResettableData->TryResetBackToDefaultValue())
-				{
-					Debug::Print(TEXT("Resetting ") + ResettableData->GetDataDisplayName().ToString());
-				}
-				else
+				if (!ResettableData->TryResetBackToDefaultValue())
 				{
 					bHasDataFailedToReset = true;
-					Debug::Print(TEXT("Failed to reset ") + ResettableData->GetDataDisplayName().ToString());
 				}
 			}
 			
