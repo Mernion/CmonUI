@@ -43,8 +43,6 @@ void UCmonUISubsystem::RegisterCreatedPrimartyLayoutWidget(UPrimaryLayoutCommonU
 	check(InCreatedWidget);
 
 	CreatedPrimaryLayout = InCreatedWidget;
-
-	Debug::Print(TEXT("Primary layout widget stored"));
 }
 
 void UCmonUISubsystem::PushSoftWidgetToStackAsync(const FGameplayTag& InWidgetStackTag, TSoftClassPtr<UActivatableWidget> InSoftWidgetClass, TFunction<void(EAsyncPushWidgetState, UActivatableWidget*)> AsyncPushStateCallback)
