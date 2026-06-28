@@ -3,4 +3,4 @@
 #include "CmonUI.h"
 #include "Modules/ModuleManager.h"
 
-IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, CmonUI, "CmonUI" );
+IMPLEMENT_MODULE( FDefaultModuleImpl, CmonUI );

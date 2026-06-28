@@ -8,7 +8,7 @@ public class CmonUI : ModuleRules
 	{
 		PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
 	
-		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayTags", "UMG", "CommonUI", "CommonInput", "PropertyPath" });
+		PublicDependencyModuleNames.AddRange(new string[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "GameplayTags", "UMG", "CommonUI", "CommonInput", "PropertyPath", "DeveloperSettings" });
 
 		PrivateDependencyModuleNames.AddRange(new string[] { "PreLoadScreen" });
 

@@ -5,15 +5,12 @@
 	"Description": "",
 	"Modules": [
 		{
-			"Name": "CmonUI",
+			"Name": "CmonUIGame",
 			"Type": "Runtime",
 			"LoadingPhase": "Default",
 			"AdditionalDependencies": [
 				"Engine",
-				"CommonUI",
-				"DeveloperSettings",
-				"CoreUObject",
-				"UMG"
+				"CoreUObject"
 			]
 		}
 	],
@@ -26,11 +23,7 @@
 			]
 		},
 		{
-			"Name": "CommonUI",
-			"Enabled": true
-		},
-		{
-			"Name": "MediaMovieStreamer",
+			"Name": "CmonUI",
 			"Enabled": true
 		}
 	]
